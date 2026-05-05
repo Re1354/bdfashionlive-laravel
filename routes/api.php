@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AdminUserController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\ExportController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\ProductController;
@@ -48,6 +49,8 @@ Route::middleware('admin')->group(function () {
     });
     Route::middleware('permission:orders')->group(function () {
         Route::get('orders', [OrderController::class, 'index']);
+        Route::get('orders/export/bulk', [ExportController::class, 'exportAll']);
+        Route::get('orders/{id}/export', [ExportController::class, 'exportSingle']);
         Route::get('orders/{id}', [OrderController::class, 'show']);
         Route::patch('orders/{id}', [OrderController::class, 'updateStatus']);
     });

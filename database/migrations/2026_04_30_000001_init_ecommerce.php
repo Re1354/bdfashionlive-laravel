@@ -104,7 +104,7 @@ CREATE TABLE "Review" (
     "email" TEXT NOT NULL DEFAULT '',
     "rating" INTEGER NOT NULL,
     "comment" TEXT NOT NULL,
-    "images" TEXT NOT NULL DEFAULT '{}',
+    "images" TEXT NOT NULL DEFAULT '[]',
     "approved" BOOLEAN NOT NULL DEFAULT false,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT "Review_pkey" PRIMARY KEY ("id")
@@ -144,22 +144,11 @@ CREATE INDEX "Review_productId_idx" ON "Review"("productId");
 CREATE INDEX "Review_approved_idx" ON "Review"("approved");
 CREATE UNIQUE INDEX "AdminUser_email_key" ON "AdminUser"("email");
 CREATE INDEX "AdminSession_userId_idx" ON "AdminSession"("userId");
-
-ALTER TABLE "Product" ADD CONSTRAINT "Product_categoryId_fkey"
-    FOREIGN KEY ("categoryId") REFERENCES "Category"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-ALTER TABLE "ProductImage" ADD CONSTRAINT "ProductImage_productId_fkey"
-    FOREIGN KEY ("productId") REFERENCES "Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
-ALTER TABLE "OrderItem" ADD CONSTRAINT "OrderItem_orderId_fkey"
-    FOREIGN KEY ("orderId") REFERENCES "Order"("id") ON DELETE CASCADE ON UPDATE CASCADE;
-ALTER TABLE "Review" ADD CONSTRAINT "Review_productId_fkey"
-    FOREIGN KEY ("productId") REFERENCES "Product"("id") ON DELETE CASCADE ON UPDATE CASCADE;
-ALTER TABLE "AdminSession" ADD CONSTRAINT "AdminSession_userId_fkey"
-    FOREIGN KEY ("userId") REFERENCES "AdminUser"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 SQL);
     }
 
     public function down(): void
     {
-        DB::unprepared('DROP TABLE IF EXISTS "AdminSession","AdminUser","Review","OrderItem","Order","ProductImage","Product","Category","SiteSetting" CASCADE;');
+        DB::unprepared('DROP TABLE IF EXISTS "AdminSession"; DROP TABLE IF EXISTS "AdminUser"; DROP TABLE IF EXISTS "Review"; DROP TABLE IF EXISTS "OrderItem"; DROP TABLE IF EXISTS "Order"; DROP TABLE IF EXISTS "ProductImage"; DROP TABLE IF EXISTS "Product"; DROP TABLE IF EXISTS "Category"; DROP TABLE IF EXISTS "SiteSetting";');
     }
 };

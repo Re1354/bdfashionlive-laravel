@@ -35,6 +35,15 @@ class OrderController extends Controller
         if ($name === '' || $phone === '' || $address === '') {
             return response()->json(['error' => 'name, phone, address required'], 400);
         }
+
+        $recentOrder = Order::where('phone', $phone)
+            ->where('createdAt', '>=', now()->subDays(3))
+            ->first();
+
+        if ($recentOrder) {
+            return response()->json(['error' => 'You have already placed an order recently. Please wait 3 days before ordering again with this number.'], 400);
+        }
+
         if (count($items) === 0) {
             return response()->json(['error' => 'Cart is empty'], 400);
         }

@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Casts\PostgresArray;
 use App\Models\Concerns\HasCuid;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,7 +21,7 @@ class Review extends Model
     protected $casts = [
         'rating' => 'int',
         'approved' => 'bool',
-        'images' => PostgresArray::class,
+        'images' => 'array',
         'createdAt' => 'datetime',
     ];
 
